@@ -26,9 +26,10 @@ export default function ChangePassword({ isOpen, onClose }) {
         },
         onError: (error) => {
             console.error("Change Password Error:", error);
+            const errorMsg = error.response?.data?.message || "Failed to change password. Please check your current password.";
             addToast({
                 title: "Error",
-                description: error.response?.data?.message || "Failed to change password. Please check your current password.",
+                description: typeof errorMsg === 'object' ? (errorMsg.message || JSON.stringify(errorMsg)) : errorMsg,
                 color: "danger"
             });
         }

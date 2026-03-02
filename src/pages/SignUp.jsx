@@ -43,7 +43,9 @@ export default function SignUp() {
 
     } catch (error) {
       if (error.response) {
-        setErrMsg(error.response.data.error || error.response.data.message || "Something went wrong");
+        const errorData = error.response.data;
+        const message = errorData.error || errorData.message || "Something went wrong";
+        setErrMsg(typeof message === 'object' ? (message.message || JSON.stringify(message)) : message);
         console.log("Error response:", error.response.data);
       } else {
         setErrMsg(error.message);
